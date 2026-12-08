@@ -3608,8 +3608,13 @@ function renderAll(){
   loadPrograms();
   feedLoad(false);
 
-  if('serviceWorker' in navigator)
-    window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  // Η εκκίνηση περιμένει την πύλη, οπότε το συμβάν «load» έχει ήδη περάσει:
+  // η καταχώρηση πρέπει να γίνει αμέσως, αλλιώς δεν γίνεται ποτέ.
+  if('serviceWorker' in navigator){
+    const reg = ()=>navigator.serviceWorker.register('sw.js').catch(()=>{});
+    if(document.readyState==='complete') reg();
+    else window.addEventListener('load', reg);
+  }
 })();
 </script>
 </body>
