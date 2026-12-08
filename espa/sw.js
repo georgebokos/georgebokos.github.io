@@ -1,8 +1,8 @@
-// Service worker της εφαρμογής «ΕΣΠΑ Βοηθός».
+// Service worker της εφαρμογής «Επιλέξιμο».
 // Εμβέλεια: /espa/ — ΜΟΝΟ αυτή. Δεν αγγίζει τίποτε άλλο στο origin.
 // Το cache έχει δικό του πρόθεμα (espa-) ώστε να μη μπερδεύεται ποτέ με
 // άλλες εφαρμογές που φιλοξενούνται στο ίδιο domain.
-const VERSION = '2026-12-08-2';
+const VERSION = '2026-12-08-3';
 const CACHE   = `espa-${VERSION}`;
 const SCOPE   = new URL('./', self.location).pathname;   // → /espa/
 

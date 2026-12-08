@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Ημερήσιος συλλέκτης νέων προσκλήσεων για τον «ΕΣΠΑ Βοηθό».
+Ημερήσιος συλλέκτης νέων προσκλήσεων για το «Επιλέξιμο».
 
 Τρέχει στο GitHub Actions (όχι στον browser του χρήστη) και γράφει το
 espa/feed.json, το οποίο η εφαρμογή διαβάζει από το ίδιο origin — έτσι
@@ -21,7 +21,7 @@ from xml.etree import ElementTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.normpath(os.path.join(HERE, '..', '..', 'espa', 'feed.json'))
 PROGRAMS = os.path.normpath(os.path.join(HERE, '..', '..', 'espa', 'programs.json'))
-UA   = 'espa-voithos-feed/1.0 (+https://georgebokos.github.io/espa/)'
+UA   = 'epileximo-feed/1.0 (+https://georgebokos.github.io/espa/)'
 DAYS = int(os.environ.get('FEED_DAYS', '21'))     # πόσο πίσω κοιτάμε κάθε μέρα
 KEEP = 500                                        # πόσα κρατάμε συνολικά
 

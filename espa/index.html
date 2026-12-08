@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ΕΣΠΑ Βοηθός — Ανάλυση Πρόσκλησης & Αίτηση Στήριξης</title>
-<meta name="description" content="Ελέγχει σε ένα λεπτό αν η επιχείρηση είναι επιλέξιμη σε ένα πρόγραμμα ΕΣΠΑ — με βάση την περιοχή της και την πρόσκληση — και μετά συντάσσει αυτόματα τον φάκελο της αίτησης στήριξης.">
+<title>Επιλέξιμο — Σύστημα επιδοτούμενων προγραμμάτων</title>
+<meta name="description" content="Σύστημα επιδοτούμενων προγραμμάτων: ΕΣΠΑ, Αναπτυξιακός Νόμος, LEADER, Ταμείο Ανάκαμψης. Ελέγχει αν η επιχείρηση είναι επιλέξιμη και συντάσσει τον φάκελο της αίτησης στήριξης.">
 <meta name="theme-color" content="#0b3d68">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ΕΣΠΑ Βοηθός">
+<meta name="apple-mobile-web-app-title" content="Επιλέξιμο">
 <style>
 :root{
   --blue:#0b3d68; --blue2:#14568f; --acc:#1a73c7; --acc-soft:#e7f0fa;
@@ -60,7 +60,7 @@ header.top::after{
   display:grid;place-items:center;font-size:22px;flex:0 0 auto;
   border:1px solid rgba(255,255,255,.25)
 }
-.brand h1{font-size:19px;margin:0;letter-spacing:-.2px}
+.brand h1{font-size:19px;margin:0;letter-spacing:1.4px;text-transform:uppercase}
 .brand .sub{font-size:12.5px;opacity:.85;margin-top:2px}
 
 /* ── Βήματα / καρτέλες ──────────────────────────────────── */
@@ -249,7 +249,7 @@ details.acc .body{padding:0 13px 13px;font-size:13px}
   box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center
 }
 .gatebox .em{font-size:40px;line-height:1}
-.gatebox h1{font-size:21px;margin:10px 0 2px}
+.gatebox h1{font-size:21px;margin:10px 0 2px;letter-spacing:1.6px;text-transform:uppercase}
 .gatebox .sub{font-size:13px;color:var(--ink2);margin-bottom:20px}
 .gatebox input[type=password]{text-align:center;font-size:16px;letter-spacing:.5px;padding:12px}
 .gatebox .btn{width:100%;margin-top:12px;padding:12px}
@@ -410,8 +410,9 @@ footer.foot{
 <div id="gate">
   <div class="gatebox">
     <div class="em">🇪🇺</div>
-    <h1>ΕΣΠΑ Βοηθός</h1>
-    <div class="sub">Πρόσβαση συνδρομητών</div>
+    <h1>Επιλέξιμο</h1>
+    <div class="sub">Σύστημα επιδοτούμενων προγραμμάτων</div>
+    <div class="sub" style="margin-bottom:16px">Πρόσβαση συνδρομητών</div>
     <form id="gateForm" autocomplete="on">
       <input type="password" id="gatePass" placeholder="Κωδικός πρόσβασης" autocomplete="current-password" aria-label="Κωδικός πρόσβασης">
       <button class="btn pri" type="submit">Είσοδος</button>
@@ -426,8 +427,8 @@ footer.foot{
   <div class="brand">
     <div class="logo">🇪🇺</div>
     <div>
-      <h1>ΕΣΠΑ Βοηθός</h1>
-      <div class="sub">Έλεγχος επιλεξιμότητας → έτοιμος φάκελος αίτησης στήριξης</div>
+      <h1>Επιλέξιμο</h1>
+      <div class="sub">Σύστημα επιδοτούμενων προγραμμάτων</div>
     </div>
     <button class="hdr-out" id="btnLogout" title="Αποσύνδεση">Έξοδος</button>
   </div>
@@ -839,8 +840,8 @@ footer.foot{
 </main>
 
 <footer class="foot">
-  ΕΣΠΑ Βοηθός — αυτόνομο εργαλείο υποστήριξης. Λειτουργεί εξ ολοκλήρου στη συσκευή σου· κανένα στοιχείο δεν αποστέλλεται σε διακομιστή.<br>
-  Δεν αποτελεί επίσημη υπηρεσία του ΕΣΠΑ και δεν υποκαθιστά την υποβολή στο ΟΠΣΚΕ/ΠΣΚΕ.
+  Επιλέξιμο — σύστημα επιδοτούμενων προγραμμάτων. Λειτουργεί εξ ολοκλήρου στη συσκευή σου· κανένα στοιχείο δεν αποστέλλεται σε διακομιστή.<br>
+  Ανεξάρτητο εργαλείο. Δεν αποτελεί υπηρεσία του Δημοσίου και δεν υποκαθιστά την υποβολή στο ΟΠΣΚΕ/ΠΣΚΕ.
 </footer>
 
 <div class="fab noprint">
@@ -850,7 +851,7 @@ footer.foot{
 
 <script>
 /* ══════════════════════════════════════════════════════════════════════════
-   ΕΣΠΑ Βοηθός — αυτόνομη εφαρμογή ανάλυσης πρόσκλησης & σύνταξης αίτησης.
+   Επιλέξιμο — Σύστημα επιδοτούμενων προγραμμάτων. Ανάλυση πρόσκλησης και σύνταξη αίτησης στήριξης.
    Όλα τρέχουν τοπικά στον browser. Καμία αποστολή δεδομένων.
    ══════════════════════════════════════════════════════════════════════════ */
 'use strict';
@@ -2403,7 +2404,7 @@ function buildDoc(){
       <div>Σφραγίδα επιχείρησης<br><br><br><br>__________________________<br>${esc(co.cName||'')}</div></div>`);
   }
 
-  out.push(`<p class="muted" style="margin-top:26px;font-size:11px">Το παρόν συντάχθηκε με το βοηθητικό εργαλείο «ΕΣΠΑ Βοηθός» και αποτελεί σχέδιο προς έλεγχο. Η επίσημη υποβολή γίνεται στο ${esc(c.system||'ΟΠΣΚΕ')}.</p>`);
+  out.push(`<p class="muted" style="margin-top:26px;font-size:11px">Το παρόν συντάχθηκε με το «Επιλέξιμο» και αποτελεί σχέδιο προς έλεγχο. Η επίσημη υποβολή γίνεται στο ${esc(c.system||'ΟΠΣΚΕ')}.</p>`);
   return out.join('\n');
 }
 function genDoc(){
@@ -2705,7 +2706,7 @@ function buildForm(file){
       out.push(`<p class="muted">[Συμπληρώνεται — δεν αντιστοιχεί σε δεδομένο της μελέτης]</p>`);
     }
   });
-  out.push(`<p class="muted" style="margin-top:22px;font-size:11px">${filled} από ${heads.length} ενότητες συμπληρώθηκαν αυτόματα. Παρήχθη με τον «ΕΣΠΑ Βοηθό» — έλεγξέ το πριν την υποβολή.</p>`);
+  out.push(`<p class="muted" style="margin-top:22px;font-size:11px">${filled} από ${heads.length} ενότητες συμπληρώθηκαν αυτόματα. Παρήχθη με το «Επιλέξιμο» — έλεγξέ το πριν την υποβολή.</p>`);
   return out.join('\n');
 }
 function renderForms(){
