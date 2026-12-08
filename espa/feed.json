@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:20:46+00:00",
+ "updated": "2026-12-08T09:11:33+00:00",
  "days": 60,
  "count": 96,
  "sources": [
@@ -71,7 +71,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση για την υποβολή»",
    "ok": true,
-   "note": "39 σχετικές"
+   "note": "38 σχετικές"
   },
   {
    "name": "Διαύγεια: «ΠΡΟΣΚΛΗΣΗ ΥΠΟΒΟΛΗΣ»",
@@ -81,7 +81,7 @@
   {
    "name": "RSS: ΕΣΠΑ",
    "ok": false,
-   "note": "<urlopen error EOF occurred in violation of protocol (_ssl.c:2439)>"
+   "note": "HTTP Error 403: Forbidden"
   },
   {
    "name": "RSS: Ανταγωνιστικότητα",
@@ -99,6 +99,7 @@
    "note": "<urlopen error Tunnel connection failed: 502 Bad Gateway>"
   }
  ],
+ "links": {},
  "items": [
   {
    "id": "dv:ΨΩΒΙ7ΛΞ-ΙΚΟ",

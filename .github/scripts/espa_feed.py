@@ -20,6 +20,7 @@ from xml.etree import ElementTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.normpath(os.path.join(HERE, '..', '..', 'espa', 'feed.json'))
+PROGRAMS = os.path.normpath(os.path.join(HERE, '..', '..', 'espa', 'programs.json'))
 UA   = 'espa-voithos-feed/1.0 (+https://georgebokos.github.io/espa/)'
 DAYS = int(os.environ.get('FEED_DAYS', '21'))     # πόσο πίσω κοιτάμε κάθε μέρα
 KEEP = 500                                        # πόσα κρατάμε συνολικά
@@ -68,6 +69,7 @@ NEG = re.compile(
     r'διακηρυξ|διαγωνισμ|αναδοχ|μελετητ[ωη]ν μητρω)', re.I)
 
 TAGRULES = [
+    ('Προδημοσίευση',      r'προδημοσ|επικε[ίι]μεν|προγραμματισμ[όο]ς προσκλ|σχ[έε]διο πρ[όο]σκλησ'),
     ('Τροποποίηση',        r'τροποπο[ίι]ηση|ορθ[ήη] επαν[άα]ληψη|παρ[άα]ταση'),
     ('Δημόσιοι φορείς',    r'\bΤΠΑ\b|\bΠΠΑ\b|τεχνικ[όο] πρ[όο]γραμμα|δ[ήη]μο[υς]|περιφ[έε]ρεια[ς]? '),
     ('Επιχειρήσεις',       r'επιχειρ[ήη]σ|\bΜΜΕ\b|ιδιωτ|επενδυτικ[όο] σχ[έε]διο'),
@@ -193,6 +195,35 @@ RSS_SOURCES = [
     ('Ψηφιακός Μετασχηματισμός', 'https://digitaltransformation.gov.gr/feed/'),
 ]
 
+def check_links():
+    """Οι επίσημες σελίδες αλλάζουν διευθύνσεις και πέφτουν. Τις ελέγχουμε κάθε
+       μέρα από τους runners του GitHub, που έχουν καθαρό δίκτυο, και γράφουμε
+       την κατάσταση στο feed.json ώστε να φαίνεται στη διεπαφή."""
+    try:
+        cat = json.load(open(PROGRAMS, encoding='utf-8'))
+    except Exception as e:
+        log('! κατάλογος προγραμμάτων:', e)
+        return {}
+    urls = []
+    for pr in cat.get('programs', []):
+        urls.append(pr.get('url'))
+        for l in pr.get('links', []):
+            urls.append(l[1] if isinstance(l, list) else l.get('u'))
+    out = {}
+    for u in [x for x in dict.fromkeys(urls) if x]:
+        try:
+            req = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'text/html,*/*'})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                out[u] = r.status
+        except urllib.error.HTTPError as e:
+            out[u] = e.code
+        except Exception as e:
+            out[u] = str(e)[:60]
+        time.sleep(0.3)
+    ok = sum(1 for v in out.values() if v == 200)
+    log(f'✓ σύνδεσμοι καταλόγου: {ok}/{len(out)} απαντούν')
+    return out
+
 def main():
     since = (datetime.date.today() - datetime.timedelta(days=DAYS)).isoformat()
     sources, items = [], {}
@@ -242,9 +273,21 @@ def main():
     out = sorted(merged.values(),
                  key=lambda i: (i.get('date') or '', i.get('firstSeen') or ''),
                  reverse=True)[:KEEP]
+    # Σε περιορισμένο δίκτυο ο έλεγχος δίνει ψευδή αρνητικά· παραλείπεται ρητά.
+    if os.environ.get('FEED_SKIP_LINKS'):
+        links = {}
+        log('— έλεγχος συνδέσμων: παραλείφθηκε')
+    else:
+        links = check_links()
+        ok = sum(1 for v in links.values() if v == 200)
+        sources.append({'name': 'Σύνδεσμοι καταλόγου προγραμμάτων',
+                        'ok': bool(links) and ok == len(links),
+                        'note': f'{ok}/{len(links)} απαντούν'})
+
     payload = {'updated': datetime.datetime.now(datetime.timezone.utc)
                             .replace(microsecond=0).isoformat(),
-               'days': DAYS, 'count': len(out), 'sources': sources, 'items': out}
+               'days': DAYS, 'count': len(out), 'sources': sources,
+               'links': links, 'items': out}
 
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     prev_body = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''

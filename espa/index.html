@@ -238,6 +238,30 @@ details.acc>summary::before{content:"▸";color:var(--ink2);transition:.15s}
 details.acc[open]>summary::before{transform:rotate(90deg)}
 details.acc .body{padding:0 13px 13px;font-size:13px}
 
+/* ── Πύλη εισόδου ───────────────────────────────────────── */
+#gate{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;
+  background:linear-gradient(135deg,#003399,#0b3d68 55%,#14568f)
+}
+#gate.off{display:none}
+.gatebox{
+  width:100%;max-width:400px;background:var(--card);border-radius:18px;padding:28px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center
+}
+.gatebox .em{font-size:40px;line-height:1}
+.gatebox h1{font-size:21px;margin:10px 0 2px}
+.gatebox .sub{font-size:13px;color:var(--ink2);margin-bottom:20px}
+.gatebox input[type=password]{text-align:center;font-size:16px;letter-spacing:.5px;padding:12px}
+.gatebox .btn{width:100%;margin-top:12px;padding:12px}
+.gatebox label.rem{
+  display:flex;align-items:center;gap:8px;justify-content:center;
+  font-size:12.5px;color:var(--ink2);margin-top:12px;cursor:pointer
+}
+.gatebox label.rem input{width:16px;height:16px;accent-color:var(--acc)}
+#gateMsg{font-size:13px;margin-top:12px;min-height:18px}
+#gateMsg.err{color:var(--bad);font-weight:600}
+.gatefoot{font-size:11.5px;color:var(--ink2);margin-top:18px;line-height:1.5}
+
 /* ── Βιβλιοθήκη & ροή νέων προσκλήσεων ──────────────────── */
 .secs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .sec{
@@ -268,6 +292,32 @@ details.acc .body{padding:0 13px 13px;font-size:13px}
 .feeditem .acts{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
 .tagbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tagbar .chip{cursor:pointer;user-select:none}
+
+/* ── Αρχική: προγράμματα & ειδήσεις ─────────────────────── */
+.progs{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.prog{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--bg);display:flex;flex-direction:column}
+.prog .h{display:flex;align-items:flex-start;gap:9px;margin-bottom:6px}
+.prog .ic{font-size:21px;line-height:1.1;flex:0 0 auto}
+.prog .nm{font-weight:700;font-size:14px;line-height:1.35}
+.prog .au{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.prog .wh{font-size:12.5px;margin:7px 0 0;line-height:1.5}
+.prog .who{font-size:12px;color:var(--ink2);margin-top:6px}
+.prog .ft{margin-top:auto;padding-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.prog .ft .btn{padding:4px 10px;font-size:12px}
+.live{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line2)}
+.live:last-child{border-bottom:none}
+.live .n{
+  flex:0 0 auto;min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:var(--ok-bg);color:var(--ok);font-weight:800;font-size:13px;padding:0 6px
+}
+.live .b{flex:1;min-width:0}
+.live .b b{font-size:13.5px}
+.live .b small{display:block;color:var(--ink2);font-size:11.5px;margin-top:2px;line-height:1.5}
+.hdr-out{
+  position:absolute;right:0;top:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  color:#fff;border-radius:9px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer
+}
+.hdr-out:hover{background:rgba(255,255,255,.24)}
 
 /* ── Σύμβουλος βαθμολογίας ──────────────────────────────── */
 .adv{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
@@ -357,6 +407,21 @@ footer.foot{
 </head>
 <body>
 
+<div id="gate">
+  <div class="gatebox">
+    <div class="em">🇪🇺</div>
+    <h1>ΕΣΠΑ Βοηθός</h1>
+    <div class="sub">Πρόσβαση συνδρομητών</div>
+    <form id="gateForm" autocomplete="on">
+      <input type="password" id="gatePass" placeholder="Κωδικός πρόσβασης" autocomplete="current-password" aria-label="Κωδικός πρόσβασης">
+      <button class="btn pri" type="submit">Είσοδος</button>
+      <label class="rem"><input type="checkbox" id="gateRemember" checked> Να με θυμάσαι σε αυτή τη συσκευή</label>
+    </form>
+    <div id="gateMsg"></div>
+    <div class="gatefoot">Η επεξεργασία γίνεται εξ ολοκλήρου στη συσκευή σου.<br>Κανένα στοιχείο πελάτη δεν αποστέλλεται σε διακομιστή.</div>
+  </div>
+</div>
+
 <header class="top">
   <div class="brand">
     <div class="logo">🇪🇺</div>
@@ -364,26 +429,52 @@ footer.foot{
       <h1>ΕΣΠΑ Βοηθός</h1>
       <div class="sub">Έλεγχος επιλεξιμότητας → έτοιμος φάκελος αίτησης στήριξης</div>
     </div>
+    <button class="hdr-out" id="btnLogout" title="Αποσύνδεση">Έξοδος</button>
   </div>
 </header>
 
 <nav class="steps">
   <div class="steps-in" id="steps">
-    <button class="step on" data-p="p0"><span class="num"><span>1</span></span>📚 Βιβλιοθήκη<span id="feedDot" class="tag ok" style="display:none;padding:1px 6px;font-size:10px">νέα</span></button>
-    <button class="step" data-p="p1"><span class="num"><span>2</span></span>🎯 Γρήγορος έλεγχος</button>
-    <button class="step" data-p="p2"><span class="num"><span>3</span></span>🔎 Ανάλυση</button>
-    <button class="step" data-p="p3"><span class="num"><span>4</span></span>🏢 Φορέας</button>
-    <button class="step" data-p="p4"><span class="num"><span>5</span></span>✅ Επιλεξιμότητα</button>
-    <button class="step" data-p="p5"><span class="num"><span>6</span></span>💶 Προϋπολογισμός</button>
-    <button class="step" data-p="p6"><span class="num"><span>7</span></span>📝 Αίτηση &amp; έντυπα</button>
-    <button class="step" data-p="p7"><span class="num"><span>8</span></span>📎 Δικαιολογητικά</button>
+    <button class="step on" data-p="pn">🏠 Αρχική</button>
+    <button class="step" data-p="p0">📚 Βιβλιοθήκη<span id="feedDot" class="tag ok" style="display:none;padding:1px 6px;font-size:10px">νέα</span></button>
+    <button class="step" data-p="p1"><span class="num"><span>1</span></span>🎯 Γρήγορος έλεγχος</button>
+    <button class="step" data-p="p2"><span class="num"><span>2</span></span>🔎 Ανάλυση</button>
+    <button class="step" data-p="p3"><span class="num"><span>3</span></span>🏢 Φορέας</button>
+    <button class="step" data-p="p4"><span class="num"><span>4</span></span>✅ Επιλεξιμότητα</button>
+    <button class="step" data-p="p5"><span class="num"><span>5</span></span>💶 Προϋπολογισμός</button>
+    <button class="step" data-p="p6"><span class="num"><span>6</span></span>📝 Αίτηση &amp; έντυπα</button>
+    <button class="step" data-p="p7"><span class="num"><span>7</span></span>📎 Δικαιολογητικά</button>
   </div>
 </nav>
 
 <main>
 
+<!-- ══════════════ ΑΡΧΙΚΗ ══════════════ -->
+<section class="pane on" id="pn">
+
+  <div class="card">
+    <h2>🔥 Τι τρέχει τώρα</h2>
+    <p class="hint">Προγράμματα με <b>πρόσφατη κίνηση</b> στη Διαύγεια τις τελευταίες εβδομάδες — προσκλήσεις, τροποποιήσεις και παρατάσεις. Δεν αντικαθιστά τον έλεγχο στην επίσημη σελίδα.</p>
+    <div id="homeLive"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔮 Τι έρχεται</h2>
+    <p class="hint">Προδημοσιεύσεις, επικείμενες προσκλήσεις και προγραμματισμοί — ό,τι προαναγγέλλεται πριν βγει επίσημα.</p>
+    <div id="homeSoon"></div>
+  </div>
+
+  <div class="card">
+    <h2>🗂️ Όλα τα επιδοτούμενα, ανά κατηγορία</h2>
+    <p class="hint">Τα πλαίσια χρηματοδότησης με παραπομπή στις <b>επίσημες σελίδες του κράτους</b>. Οι σύνδεσμοι ελέγχονται αυτόματα κάθε μέρα.</p>
+    <div class="tagbar" id="catBar"></div>
+    <div class="progs" id="catList"></div>
+  </div>
+
+</section>
+
 <!-- ══════════════ 0. ΒΙΒΛΙΟΘΗΚΗ & ΝΕΕΣ ΠΡΟΣΚΛΗΣΕΙΣ ══════════════ -->
-<section class="pane on" id="p0">
+<section class="pane" id="p0">
 
   <div class="card">
     <h2>📚 Οι ενότητές μου</h2>
@@ -763,6 +854,70 @@ footer.foot{
    Όλα τρέχουν τοπικά στον browser. Καμία αποστολή δεδομένων.
    ══════════════════════════════════════════════════════════════════════════ */
 'use strict';
+
+/* ── 0. Πύλη εισόδου ──────────────────────────────────────────────────────
+   ΣΗΜΑΝΤΙΚΟ, και γραμμένο εδώ για να μην ξεχαστεί: αυτό είναι στατικό site.
+   Ο έλεγχος γίνεται στον browser, άρα είναι ΑΠΟΤΡΟΠΗ, όχι ασφάλεια. Όποιος
+   ξέρει τη διεύθυνση του αρχείου μπορεί να διαβάσει τον κώδικα. Προστατεύει
+   από τον περαστικό, όχι από κάποιον που θέλει πραγματικά να μπει. Για αληθινή
+   προστασία συνδρομητών χρειάζεται έλεγχος στον διακομιστή (π.χ. Cloudflare
+   Access ή πάροχος ταυτοποίησης) — δες το espa/CLAUDE.md.
+   Ο κωδικός ΔΕΝ αποθηκεύεται πουθενά· μόνο το PBKDF2 αποτύπωμά του. */
+const GATE = {
+  salt:  'espa-voithos-gate-v1',
+  iters: 250000,
+  hash:  '5d8b351b33d3f1e315b859954660e13636f5f66807aabc58645c4faab98a1a99',
+  days:  30
+};
+async function gateHash(pw){
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    {name:'PBKDF2', salt:enc.encode(GATE.salt), iterations:GATE.iters, hash:'SHA-256'}, key, 256);
+  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function gateOpen(){
+  const g = document.getElementById('gate');
+  if(g) g.classList.add('off');
+  document.body.style.overflow='';
+}
+function gateRemembered(){
+  try{
+    const t = JSON.parse(localStorage.getItem('espa_auth')||'null');
+    return !!(t && t.h===GATE.hash && t.exp>Date.now());
+  }catch(e){ return false; }
+}
+function gateInit(onOpen){
+  const g=document.getElementById('gate'), f=document.getElementById('gateForm'),
+        i=document.getElementById('gatePass'), m=document.getElementById('gateMsg');
+  if(!g) return onOpen();
+  if(gateRemembered()){ gateOpen(); onOpen(); return; }
+  document.body.style.overflow='hidden';
+  setTimeout(()=>i&&i.focus(),120);
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const pw=i.value;
+    if(!pw) return;
+    m.className=''; m.textContent='Έλεγχος…';
+    let h;
+    try{ h = await gateHash(pw); }
+    catch(err){ m.className='err'; m.textContent='Ο browser δεν υποστηρίζει τον έλεγχο (χρειάζεται https).'; return; }
+    if(h!==GATE.hash){
+      m.className='err'; m.textContent='Λάθος κωδικός.';
+      i.value=''; i.focus(); return;
+    }
+    if(document.getElementById('gateRemember').checked){
+      try{ localStorage.setItem('espa_auth', JSON.stringify(
+        {h:GATE.hash, exp:Date.now()+GATE.days*864e5})); }catch(e){}
+    }
+    m.className=''; m.textContent='';
+    gateOpen(); onOpen();
+  });
+}
+function gateLogout(){
+  try{ localStorage.removeItem('espa_auth'); }catch(e){}
+  location.reload();
+}
 
 /* ── 1. Βοηθητικά ─────────────────────────────────────────────────────── */
 const $  = (s,r)=> (r||document).querySelector(s);
@@ -2566,6 +2721,115 @@ function renderForms(){
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+   14αα. ΑΡΧΙΚΗ — τι τρέχει, τι έρχεται, όλα τα επιδοτούμενα
+   Ο κατάλογος (programs.json) είναι τα ΠΛΑΙΣΙΑ χρηματοδότησης: σταθερά,
+   με τους επίσημους συνδέσμους τους. Το τι είναι ανοιχτό σήμερα δεν
+   γράφεται πουθενά με το χέρι — προκύπτει από τη ροή της Διαύγειας.
+   ══════════════════════════════════════════════════════════════════════ */
+let CATALOG = null, catFilter = '';
+
+async function loadPrograms(){
+  try{
+    const r = await fetch('programs.json');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    CATALOG = await r.json();
+  }catch(e){ CATALOG = {error:String(e.message||e)}; }
+  renderHome();
+}
+/** Αναρτήσεις της ροής που ταιριάζουν σε ένα πρόγραμμα. */
+function progItems(pr, days){
+  const f = LIB.feed;
+  if(!f || !f.items) return [];
+  const lim = days ? new Date(Date.now()-days*864e5).toISOString().slice(0,10) : '';
+  const keys = (pr.keywords||[]).map(k=>normKeep(k));
+  return f.items.filter(i=>{
+    if(lim && (i.date||'') < lim) return false;
+    const t = normKeep(i.title+' '+(i.org||''));
+    return keys.some(k=>t.includes(k));
+  });
+}
+function linkBad(u){
+  const L=(LIB.feed||{}).links||{};
+  const v=L[u];
+  return (typeof v==='number' && v>=400) ? v : null;   // μόνο σαφή σφάλματα HTTP
+}
+function progCard(pr){
+  const cat=(CATALOG.categories||[]).find(c=>c.id===pr.cat)||{};
+  const recent=progItems(pr,60);
+  const bad=linkBad(pr.url);
+  return `<div class="prog">
+    <div class="h"><span class="ic">${cat.icon||'📌'}</span><div>
+      <div class="nm">${esc(pr.name)}</div>
+      <div class="au">${esc(pr.authority||'')}</div></div></div>
+    <div class="wh">${esc(pr.what||'')}</div>
+    <div class="who">👤 ${esc(pr.who||'')}</div>
+    <div class="ft">
+      ${recent.length?`<span class="tag ok">${recent.length} αναρτήσεις / 60 ημέρες</span>`
+                     :`<span class="tag">καμία πρόσφατη ανάρτηση</span>`}
+      <a class="btn sm" href="${esc(pr.url)}" target="_blank" rel="noopener">↗ Επίσημη σελίδα</a>
+      ${(pr.links||[]).map(l=>`<a class="btn sm gh" href="${esc(l[1])}" target="_blank" rel="noopener">↗ ${esc(l[0])}</a>`).join('')}
+      ${recent.length?`<button class="btn sm gh" data-progfeed="${esc(pr.id)}">Δες τις αναρτήσεις</button>`:''}
+      ${bad?`<span class="tag bad" title="Ο έλεγχος της ${esc(grDate(((LIB.feed||{}).updated||'').slice(0,10)))} βρήκε σφάλμα ${bad}">⚠ ο σύνδεσμος δεν απαντά</span>`:''}
+    </div></div>`;
+}
+function renderHome(){
+  const live=$('#homeLive'), soon=$('#homeSoon'), bar=$('#catBar'), list=$('#catList');
+  if(!live) return;
+  if(!CATALOG || CATALOG.error){
+    live.innerHTML = `<div class="note warn"><b>Ο κατάλογος προγραμμάτων δεν φορτώθηκε.</b>${esc((CATALOG&&CATALOG.error)||'')}</div>`;
+    return;
+  }
+  const feedReady = !!(LIB.feed && LIB.feed.items);
+
+  /* — Τι τρέχει: προγράμματα με κίνηση τις τελευταίες 45 ημέρες — */
+  const rows = (CATALOG.programs||[]).map(pr=>{
+    const its = progItems(pr,45).filter(i=>!(i.tags||[]).includes('Προδημοσίευση'));
+    return {pr, its};
+  }).filter(r=>r.its.length).sort((a,b)=>b.its.length-a.its.length);
+
+  live.innerHTML = !feedReady
+    ? '<p class="hint">Η ροή δεν έχει φορτώσει ακόμη.</p>'
+    : (rows.length ? rows.map(r=>`
+        <div class="live">
+          <span class="n">${r.its.length}</span>
+          <div class="b"><b>${esc(r.pr.name)}</b>
+            <small>Τελευταία: ${esc(grDate(r.its[0].date))} — ${esc(r.its[0].title.slice(0,110))}</small>
+            <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn sm gh" data-progfeed="${esc(r.pr.id)}">Όλες οι αναρτήσεις</button>
+              <a class="btn sm gh" href="${esc(r.its[0].url)}" target="_blank" rel="noopener">↗ Διαύγεια</a>
+            </div>
+          </div>
+        </div>`).join('')
+      : `<div class="note"><b>Καμία κίνηση στις τελευταίες 45 ημέρες</b> στα προγράμματα του καταλόγου. Δες τη <b>Βιβλιοθήκη</b> για όλες τις αναρτήσεις.</div>`);
+
+  /* — Τι έρχεται: προδημοσιεύσεις και επικείμενες — */
+  const soonItems = feedReady
+    ? LIB.feed.items.filter(i=>(i.tags||[]).includes('Προδημοσίευση')).slice(0,12) : [];
+  soon.innerHTML = soonItems.length
+    ? soonItems.map(i=>`
+        <div class="live"><span class="n" style="background:var(--acc-soft);color:var(--acc)">🔜</span>
+          <div class="b"><b>${esc(i.title.slice(0,130))}</b>
+            <small>${esc(grDate(i.date))}${i.org?' · '+esc(i.org):''}</small>
+            <div style="margin-top:6px"><a class="btn sm gh" href="${esc(i.url)}" target="_blank" rel="noopener">↗ Διαύγεια</a></div>
+          </div></div>`).join('')
+    : `<div class="note"><b>Καμία προδημοσίευση αυτή τη στιγμή.</b>Εδώ εμφανίζονται οι προαναγγελίες μόλις αναρτηθούν — προδημοσιεύσεις, επικείμενες προσκλήσεις, προγραμματισμοί.</div>`;
+
+  /* — Κατάλογος ανά κατηγορία — */
+  const cats = CATALOG.categories||[];
+  bar.innerHTML = [`<span class="chip ${catFilter===''?'on':''}" data-cat="">όλες</span>`]
+    .concat(cats.map(c=>`<span class="chip ${catFilter===c.id?'on':''}" data-cat="${esc(c.id)}">${c.icon} ${esc(c.name)}</span>`)).join('');
+  const shown=(CATALOG.programs||[]).filter(p=>!catFilter||p.cat===catFilter);
+  list.innerHTML = shown.map(progCard).join('') || '<p class="hint">Καμία εγγραφή.</p>';
+}
+/** Από την αρχική στη ροή, φιλτραρισμένη στο συγκεκριμένο πρόγραμμα. */
+function showProgFeed(id){
+  const pr=(CATALOG.programs||[]).find(p=>p.id===id); if(!pr) return;
+  LIB.feedTag=''; LIB.feedQuery=(pr.keywords||[])[0]||'';
+  go('p0'); renderFeed();
+  setTimeout(()=>{ const el=$('#feedList'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
    14β. ΒΙΒΛΙΟΘΗΚΗ ΕΝΟΤΗΤΩΝ
    Κάθε ενότητα είναι ένας φάκελος προγράμματος: η πρόσκληση, τα συνημμένα
    της και η μελέτη του πελάτη. Τα αρχεία είναι πολλά MB κειμένου, οπότε
@@ -2600,7 +2864,7 @@ const idbGet = (st,k)=> idbDo(st,'readonly', s=>s.get(k));
 const idbAll = (st)  => idbDo(st,'readonly', s=>s.getAll());
 const idbDel = (st,k)=> idbDo(st,'readwrite',s=>s.delete(k));
 
-const LIB = { list:[], activeId:null, feed:null, feedTag:'', feedSeen:'' };
+const LIB = { list:[], activeId:null, feed:null, feedTag:'', feedQuery:'', feedSeen:'' };
 
 function newId(){ return 'S'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
@@ -2776,6 +3040,7 @@ async function feedLoad(force){
     LIB.feed = {error:String(e.message||e)};
   }
   renderFeed();
+  if(CATALOG) renderHome();
 }
 function renderFeed(){
   const el=$('#feedList'), tb=$('#feedTags'), wh=$('#feedWhen'), dot=$('#feedDot');
@@ -2792,7 +3057,10 @@ function renderFeed(){
   const tags=[...new Set(items.flatMap(i=>i.tags||[]))].sort();
   if(tb) tb.innerHTML = [['','όλες']].concat(tags.map(t=>[t,t]))
     .map(([v,l])=>`<span class="chip ${LIB.feedTag===v?'on':''}" data-ftag="${esc(v)}">${esc(l)}</span>`).join('');
-  const shown = items.filter(i=>!LIB.feedTag || (i.tags||[]).includes(LIB.feedTag));
+  const q = normKeep(LIB.feedQuery||'');
+  const shown = items.filter(i=>
+    (!LIB.feedTag || (i.tags||[]).includes(LIB.feedTag)) &&
+    (!q || normKeep(i.title+' '+(i.org||'')).includes(q)));
   const isNew = i => !LIB.feedSeen || (i.firstSeen||i.date||'') > LIB.feedSeen;
   const nNew = items.filter(isNew).length;
   if(dot){ dot.style.display = nNew? '' : 'none'; dot.textContent = nNew+' νέα'; }
@@ -2867,10 +3135,10 @@ function renderMatch(){
 }
 
 /* ── 15. Πλοήγηση ─────────────────────────────────────────────────────── */
-const PANES=['p0','p1','p2','p3','p4','p5','p6','p7'];
+const PANES=['pn','p0','p1','p2','p3','p4','p5','p6','p7'];
 /** Η βιβλιοθήκη και ο γρήγορος έλεγχος είναι πάντα ανοιχτά· τα υπόλοιπα
     ανοίγουν αφού ο χρήστης περάσει από το πόρισμα του γρήγορου ελέγχου. */
-function locked(id){ return id!=='p0' && id!=='p1' && !S.unlocked; }
+function locked(id){ return id!=='pn' && id!=='p0' && id!=='p1' && !S.unlocked; }
 function go(id){
   if(locked(id)){
     toast(S.raw ? 'Ολοκλήρωσε πρώτα τον γρήγορο έλεγχο' : 'Δώσε πρώτα την πρόσκληση στο βήμα 1', 3000);
@@ -2880,6 +3148,7 @@ function go(id){
   PANES.forEach(p=>$('#'+p).classList.toggle('on', p===id));
   $$('.step').forEach(b=>b.classList.toggle('on', b.dataset.p===id));
   window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='pn') renderHome();
   if(id==='p0'){ renderLib(); renderFeed(); }
   if(id==='p1') renderQuick();
   if(id==='p2') renderAnalysis();
@@ -2889,10 +3158,11 @@ function go(id){
   if(id==='p6'){ renderDocOpts(); renderForms(); if($('#docPrev').innerHTML.indexOf('Πάτησε')>-1) genDoc(); }
   if(id==='p7') renderDocs();
   markSteps();
-  $('#fabNext').style.display = (id==='p7'||id==='p1'||id==='p0') ? 'none':'';
+  $('#fabNext').style.display = (id==='p7'||id==='p1'||id==='p0'||id==='pn') ? 'none':'';
 }
 function markSteps(){
   const done = {
+    pn: false,
     p0: !!S.raw,
     p1: !!S.raw && !!S.unlocked,
     p2: !!(S.call.title||S.call.dateTo||callKads().length),
@@ -3165,7 +3435,19 @@ function bind(){
     const fd=e.target.closest('[data-fdel]');
     if(fd){ S.files.splice(+fd.dataset.fdel,1); await secSave(); renderFiles(); renderLib(); }
   });
+  $('#pn').addEventListener('click', e=>{
+    const c=e.target.closest('[data-cat]');
+    if(c){ catFilter=c.dataset.cat; renderHome(); return; }
+    const pf=e.target.closest('[data-progfeed]');
+    if(pf){ showProgFeed(pf.dataset.progfeed); return; }
+  });
+  $('#btnLogout').addEventListener('click', ()=>{
+    if(confirm('Αποσύνδεση από αυτή τη συσκευή;')) gateLogout();
+  });
   $('#btnFeedRefresh').addEventListener('click', ()=>{ feedLoad(true); toast('Ανανέωση…'); });
+  $('#feedTags').addEventListener('click', e=>{
+    if(e.target.closest('[data-ftag]') && LIB.feedQuery){ LIB.feedQuery=''; }
+  });
   $('#btnFeedSeen').addEventListener('click', async ()=>{
     LIB.feedSeen = new Date().toISOString().slice(0,10);
     await idbPut('meta',{k:'feedSeen',v:LIB.feedSeen}); renderFeed(); toast('Σημειώθηκαν');
@@ -3294,12 +3576,13 @@ function bind(){
 }
 
 function renderAll(){
-  renderLib(); renderAnalysis(); renderCompany(); renderQuick(); renderElig();
+  renderHome(); renderLib(); renderAnalysis(); renderCompany(); renderQuick(); renderElig();
   renderAdvisor(); renderBudget(); renderDocs(); renderDocOpts(); renderForms(); markSteps();
 }
 
 /* ── 19. Εκκίνηση ─────────────────────────────────────────────────────── */
 (async function init(){
+  await new Promise(res=>gateInit(res));
   const had = load();
   // Ό,τι έχει προεπιλογή στη φόρμα μπαίνει και στην κατάσταση, ώστε να
   // εμφανίζεται σωστά στην αίτηση χωρίς να το αγγίξει ο χρήστης.
@@ -3320,7 +3603,8 @@ function renderAll(){
   }
 
   renderAll();
-  go('p0');
+  go('pn');
+  loadPrograms();
   feedLoad(false);
 
   if('serviceWorker' in navigator)
