@@ -856,6 +856,20 @@ footer.foot{
    ══════════════════════════════════════════════════════════════════════════ */
 'use strict';
 
+/** Το «Επιλέξιμο» σερβίρεται πάντα από το δίκτυο. Παλιές εκδόσεις είχαν
+    service worker· αν έχει μείνει καταχωρημένος, ο χρήστης θα έβλεπε για πάντα
+    το αποθηκευμένο αντίγραφο. Τον αφαιρούμε και σβήνουμε τα cache του. */
+function cleanupServiceWorker(){
+  if(!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.getRegistrations()
+    .then(rs=>Promise.all(rs.map(r=>r.scope.includes(location.pathname.replace(/[^/]*$/,''))
+                                   ? r.unregister() : null)))
+    .catch(()=>{});
+  if(window.caches) caches.keys()
+    .then(ks=>Promise.all(ks.filter(k=>k.startsWith('espa-')||k.startsWith('epileximo-'))
+                            .map(k=>caches.delete(k)))).catch(()=>{});
+}
+
 /* ── 0. Πύλη εισόδου ──────────────────────────────────────────────────────
    ΣΗΜΑΝΤΙΚΟ, και γραμμένο εδώ για να μην ξεχαστεί: αυτό είναι στατικό site.
    Ο έλεγχος γίνεται στον browser, άρα είναι ΑΠΟΤΡΟΠΗ, όχι ασφάλεια. Όποιος
@@ -3608,13 +3622,10 @@ function renderAll(){
   loadPrograms();
   feedLoad(false);
 
-  // Η εκκίνηση περιμένει την πύλη, οπότε το συμβάν «load» έχει ήδη περάσει:
-  // η καταχώρηση πρέπει να γίνει αμέσως, αλλιώς δεν γίνεται ποτέ.
-  if('serviceWorker' in navigator){
-    const reg = ()=>navigator.serviceWorker.register('sw.js').catch(()=>{});
-    if(document.readyState==='complete') reg();
-    else window.addEventListener('load', reg);
-  }
+  // Το «Επιλέξιμο» είναι ιστοσελίδα, όχι offline εφαρμογή: οι προσκλήσεις και η
+  // ροή αλλάζουν κάθε μέρα και ένα cache θα σέρβιρε παλιά δεδομένα σε συνδρομητή.
+  // Καθαρίζουμε ό,τι είχε καταχωρηθεί από προηγούμενη έκδοση.
+  cleanupServiceWorker();
 })();
 </script>
 </body>

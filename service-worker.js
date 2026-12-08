@@ -1,6 +1,6 @@
 // FoodDaily Service Worker v3.5
-const VERSION = '2026-11-23-165';
-const CACHE = `fooddaily-2026-11-23-165`;
+const VERSION = '2026-12-08-166';
+const CACHE = `fooddaily-2026-12-08-166`;
 const ASSETS = [
   '/',
   '/index.html',
@@ -157,10 +157,12 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // Στο ίδιο domain φιλοξενούνται και ΞΕΧΩΡΙΣΤΕΣ εφαρμογές, καθεμιά με δικό
-  // της service worker και δικό της cache. Δεν έχουν καμία σχέση με το
-  // FoodDaily: ούτε τις πιάνουμε εδώ, ούτε τους σερβίρουμε ποτέ το δικό μας
-  // index.html ως εφεδρεία εκτός σύνδεσης.
+  // Στο ίδιο domain φιλοξενούνται και ΞΕΧΩΡΙΣΤΕΣ εφαρμογές. Δεν έχουν καμία
+  // σχέση με το FoodDaily: ούτε τις πιάνουμε εδώ, ούτε τους σερβίρουμε ποτέ το
+  // δικό μας index.html ως εφεδρεία εκτός σύνδεσης.
+  // Ο έλεγχος είναι ΚΡΙΣΙΜΟΣ για όσες δεν έχουν δικό τους service worker —
+  // όπως το «Επιλέξιμο», που είναι ιστοσελίδα και σερβίρεται πάντα από το
+  // δίκτυο. Χωρίς αυτόν θα τις κάλυπτε το δικό μας scope «/».
   // ΜΗΝ αφαιρέσεις αυτόν τον έλεγχο όταν προστίθεται νέα εφαρμογή — πρόσθεσέ τη.
   if (OTHER_APPS.some(prefix => url.pathname.startsWith(prefix))) return;
 
