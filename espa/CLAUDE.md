@@ -20,7 +20,7 @@
 | `feed.json` | Παράγεται από το Action — νέες προσκλήσεις & κατάσταση συνδέσμων |
 | `manifest.json` | PWA manifest — `scope` και `start_url` = `/espa/` |
 | `sw.js` | Service worker με εμβέλεια **μόνο** `/espa/`, cache με πρόθεμα `espa-` |
-| `icon.svg`, `icon-*.png` | Δικά της εικονίδια (έγγραφο με τικ σε μπλε ΕΕ) |
+| `icon.svg`, `icon-*.png` | Δικά της εικονίδια: έγγραφο με **ελληνική σημαία πρώτη, ευρωπαϊκή δεύτερη** και τικ έγκρισης |
 
 Δημοσιεύεται στο `https://georgebokos.github.io/espa/`.
 
