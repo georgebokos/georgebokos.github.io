@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T19:54:42+00:00",
+ "updated": "2026-12-11T21:04:25+00:00",
  "days": 21,
- "count": 113,
+ "count": 116,
  "sources": [
   {
    "name": "Μητρώο φορέων Διαύγειας",
@@ -56,7 +56,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση χρηματοδότησης»",
    "ok": true,
-   "note": "5 σχετικές"
+   "note": "7 σχετικές"
   },
   {
    "name": "Διαύγεια: «προκήρυξη προγράμματος»",
@@ -71,12 +71,12 @@
   {
    "name": "Διαύγεια: «πρόσκληση για την υποβολή»",
    "ok": true,
-   "note": "23 σχετικές"
+   "note": "22 σχετικές"
   },
   {
    "name": "Διαύγεια: «ΠΡΟΣΚΛΗΣΗ ΥΠΟΒΟΛΗΣ»",
    "ok": true,
-   "note": "8 σχετικές"
+   "note": "7 σχετικές"
   },
   {
    "name": "RSS: ΕΣΠΑ",
@@ -101,7 +101,7 @@
   {
    "name": "Σύνδεσμοι καταλόγου προγραμμάτων",
    "ok": false,
-   "note": "6/17 απαντούν"
+   "note": "5/17 απαντούν"
   }
  ],
  "links": {
@@ -112,7 +112,7 @@
   "https://empedu.gov.gr/": 200,
   "https://epper.gr/": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ",
   "https://www.ependyseis.gr/": "<urlopen error timed out>",
-  "https://www.alieia.gr/": 200,
+  "https://www.alieia.gr/": "The read operation timed out",
   "https://www.espa.gr/el/Pages/staticOPList.aspx": "Remote end closed connection without response",
   "https://www.ependyseis.gr/mis/": "<urlopen error timed out>",
   "https://www.agrotikianaptixi.gr/": 200,
@@ -124,6 +124,46 @@
   "https://www.hdb.gr/": "<urlopen error timed out>"
  },
  "items": [
+  {
+   "id": "dv:Ψ4ΛΜ7ΛΚ-ΞΕ0",
+   "title": "2η ΤΡΟΠΟΠΟΙΗΣΗ ΠΡΟΣΚΛΗΣΗΣ ΧΡΗΜΑΤΟΔΟΤΗΣΗΣ Π178-34 ΜΕ ΤΙΤΛΟ «ΒΕΛΤΙΩΣΗ ΑΓΡΟΤΙΚΗΣ ΟΔΟΠΟΙΙΑΣ ΔΗΜΩΝ ΚΡΗΤΗΣ»",
+   "org": "ΠΕΡΙΦΕΡΕΙΑ ΚΡΗΤΗΣ",
+   "date": "2026-12-11",
+   "source": "Διαύγεια",
+   "url": "https://diavgeia.gov.gr/decision/view/%CE%A84%CE%9B%CE%9C7%CE%9B%CE%9A-%CE%9E%CE%950",
+   "doc": "https://diavgeia.gov.gr/doc/Ψ4ΛΜ7ΛΚ-ΞΕ0",
+   "tags": [
+    "Αγροτικά",
+    "Τροποποίηση"
+   ],
+   "firstSeen": "2026-12-11"
+  },
+  {
+   "id": "dv:ΨΕ277ΛΚ-Θ7Χ",
+   "title": "9η ΤΡΟΠΟΠΟΙΗΣΗ ΠΡΟΣΚΛΗΣΗΣ ΧΡΗΜΑΤΟΔΟΤΗΣΗΣ Π178-10 ΜΕ ΤΙΤΛΟ «ΕΚΠΟΝΗΣΗ ΜΕΛΕΤΩΝ ΩΡΙΜΑΝΣΗΣ ΕΡΓΩΝ»",
+   "org": "ΠΕΡΙΦΕΡΕΙΑ ΚΡΗΤΗΣ",
+   "date": "2026-12-11",
+   "source": "Διαύγεια",
+   "url": "https://diavgeia.gov.gr/decision/view/%CE%A8%CE%95277%CE%9B%CE%9A-%CE%987%CE%A7",
+   "doc": "https://diavgeia.gov.gr/doc/ΨΕ277ΛΚ-Θ7Χ",
+   "tags": [
+    "Τροποποίηση"
+   ],
+   "firstSeen": "2026-12-11"
+  },
+  {
+   "id": "dv:ΡΙΠΝ465ΧΘΞ-ΘΗ4",
+   "title": "ΠΡΟΣΚΛΗΣΗ ΓΙΑ ΤΗΝ ΥΠΟΒΟΛΗ ΠΡΟΤΑΣΗΣ ΣΤΟ «ΤΠΑ Υπουργείου Υποδομών και Μεταφορών 2026-2030» ΑΞΟΝΑ ΠΡΟΤΕΡΑΙΟΤΗΤΑΣ: 2.4 «Υποδομές αερομεταφορών» ΜΕ ΤΙΤΛΟ «Αποζημιώσεις που προκύπτουν από τη Σύμβαση του έργου \"Μελέτη, Κατασκευή, Χρηματοδότηση, Λειτουργία, Συντήρηση και Εκμετάλλευση του Νέου Διεθνούς Αερολ",
+   "org": "ΥΠΟΥΡΓΕΙΟ ΥΠΟΔΟΜΩΝ ΚΑΙ ΜΕΤΑΦΟΡΩΝ",
+   "date": "2026-12-11",
+   "source": "Διαύγεια",
+   "url": "https://diavgeia.gov.gr/decision/view/%CE%A1%CE%99%CE%A0%CE%9D465%CE%A7%CE%98%CE%9E-%CE%98%CE%974",
+   "doc": "https://diavgeia.gov.gr/doc/ΡΙΠΝ465ΧΘΞ-ΘΗ4",
+   "tags": [
+    "Δημόσιοι φορείς"
+   ],
+   "firstSeen": "2026-12-11"
+  },
   {
    "id": "dv:Ψ1ΥΝΗ-321",
    "title": "Πρόσκληση υποβολής αιτήσεων χρηματοδότησης στη Δράση «AI SKILLS – Αξιοποίηση της Τεχνητής Νοημοσύνης στις ΜμΕ» του Προγράμματος «Ανταγωνιστικότητα» ΕΣΠΑ 2021 – 2027 (24ΚΕ)",
