@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:06:22+00:00",
+ "updated": "2026-12-18T10:41:50+00:00",
  "days": 21,
  "count": 137,
  "sources": [
@@ -16,12 +16,12 @@
   {
    "name": "Διαύγεια: «υποβολής αιτήσεων στήριξης»",
    "ok": true,
-   "note": "1 σχετικές"
+   "note": "0 σχετικές"
   },
   {
    "name": "Διαύγεια: «αιτήσεων στήριξης»",
    "ok": true,
-   "note": "2 σχετικές"
+   "note": "1 σχετικές"
   },
   {
    "name": "Διαύγεια: «πρόσκληση υποβολής αιτήσεων»",
@@ -71,7 +71,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση για την υποβολή»",
    "ok": true,
-   "note": "28 σχετικές"
+   "note": "26 σχετικές"
   },
   {
    "name": "Διαύγεια: «ΠΡΟΣΚΛΗΣΗ ΥΠΟΒΟΛΗΣ»",
@@ -113,7 +113,7 @@
   "https://epper.gr/": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ",
   "https://www.ependyseis.gr/": "<urlopen error timed out>",
   "https://www.alieia.gr/": 200,
-  "https://www.espa.gr/el/Pages/staticOPList.aspx": "Remote end closed connection without response",
+  "https://www.espa.gr/el/Pages/staticOPList.aspx": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur",
   "https://www.ependyseis.gr/mis/": "<urlopen error timed out>",
   "https://www.agrotikianaptixi.gr/": 200,
   "https://www.agrotikianaptixi.gr/parembaseis-sskap-pa/epikeimenes-proskliseis/": 200,
@@ -121,7 +121,7 @@
   "https://greece20.gov.gr/proskliseis-xrimatodotisis/": 200,
   "https://www.dypa.gov.gr/": "<urlopen error timed out>",
   "https://www.dypa.gov.gr/proghrammata-apascholisis": "<urlopen error timed out>",
-  "https://www.hdb.gr/": "<urlopen error [Errno 113] No route to host>"
+  "https://www.hdb.gr/": "<urlopen error timed out>"
  },
  "items": [
   {
