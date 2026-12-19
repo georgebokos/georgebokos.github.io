@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T10:41:50+00:00",
+ "updated": "2026-12-19T10:12:01+00:00",
  "days": 21,
- "count": 137,
+ "count": 139,
  "sources": [
   {
    "name": "Μητρώο φορέων Διαύγειας",
@@ -26,12 +26,12 @@
   {
    "name": "Διαύγεια: «πρόσκληση υποβολής αιτήσεων»",
    "ok": true,
-   "note": "7 σχετικές"
+   "note": "8 σχετικές"
   },
   {
    "name": "Διαύγεια: «πρόσκληση υποβολής προτάσεων»",
    "ok": true,
-   "note": "8 σχετικές"
+   "note": "7 σχετικές"
   },
   {
    "name": "Διαύγεια: «τοπικού προγράμματος LEADER»",
@@ -76,7 +76,7 @@
   {
    "name": "Διαύγεια: «ΠΡΟΣΚΛΗΣΗ ΥΠΟΒΟΛΗΣ»",
    "ok": true,
-   "note": "5 σχετικές"
+   "note": "4 σχετικές"
   },
   {
    "name": "RSS: ΕΣΠΑ",
@@ -113,7 +113,7 @@
   "https://epper.gr/": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ",
   "https://www.ependyseis.gr/": "<urlopen error timed out>",
   "https://www.alieia.gr/": 200,
-  "https://www.espa.gr/el/Pages/staticOPList.aspx": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occur",
+  "https://www.espa.gr/el/Pages/staticOPList.aspx": "Remote end closed connection without response",
   "https://www.ependyseis.gr/mis/": "<urlopen error timed out>",
   "https://www.agrotikianaptixi.gr/": 200,
   "https://www.agrotikianaptixi.gr/parembaseis-sskap-pa/epikeimenes-proskliseis/": 200,
@@ -124,6 +124,33 @@
   "https://www.hdb.gr/": "<urlopen error timed out>"
  },
  "items": [
+  {
+   "id": "dv:ΨΙΣΩΗ-ΠΕΘ",
+   "title": "Πρόσκληση υποβολής αιτήσεων χρηματοδότησης στη Δράση «ΕΝΙΣΧΥΣΗ νέων και υπό σύσταση Μεσαίων και Μεγάλων Επιχειρήσεων σε τομείς Στρατηγικών Τεχνολογιών για την Ευρώπη (STEP) και Άμυνας & Ασφάλειας (Defence)» (26ΚΕ, ΟΠΣ 26918)",
+   "org": "ΥΠΟΥΡΓΕΙΟ ΟΙΚΟΝΟΜΙΚΩΝ",
+   "date": "2026-12-18",
+   "source": "Διαύγεια",
+   "url": "https://diavgeia.gov.gr/decision/view/%CE%A8%CE%99%CE%A3%CE%A9%CE%97-%CE%A0%CE%95%CE%98",
+   "doc": "https://diavgeia.gov.gr/doc/ΨΙΣΩΗ-ΠΕΘ",
+   "tags": [
+    "Επιχειρήσεις"
+   ],
+   "firstSeen": "2026-12-19"
+  },
+  {
+   "id": "dv:Ρ6ΘΧ7ΛΗ-ΠΦΧ",
+   "title": "ΠΡΟΣΚΛΗΣΗ ΓΙΑ ΤΗΝ ΥΠΟΒΟΛΗ ΠΡΟΤΑΣΗΣ ΣΤΟ «ΠΠΑ Περιφέρειας Στερεάς Ελλάδας 2026-2030» ΑΞΟΝΑ ΠΡΟΤΕΡΑΙΟΤΗΤΑΣ: 3.3 «Ενίσχυση της πρόληψης , ετοιμότητας και έγκαιρης ανταπόκρισης μέσω συντονισμένων μηχανισμών και τεχνολογικών εργαλείων» ΜΕ ΤΙΤΛΟ «ΕΝΙΣΧΥΣΗ ΤΗΣ ΠΟΛΙΤΙΚΗΣ ΠΡΟΣΤΑΣΙΑΣ ΤΗΣ ΠΕΡΙΦΕΡΕΙΑΣ ΣΤΕΡΕΑΣ ΕΛ",
+   "org": "ΠΕΡΙΦΕΡΕΙΑ ΣΤΕΡΕΑΣ ΕΛΛΑΔΑΣ",
+   "date": "2026-12-17",
+   "source": "Διαύγεια",
+   "url": "https://diavgeia.gov.gr/decision/view/%CE%A16%CE%98%CE%A77%CE%9B%CE%97-%CE%A0%CE%A6%CE%A7",
+   "doc": "https://diavgeia.gov.gr/doc/Ρ6ΘΧ7ΛΗ-ΠΦΧ",
+   "tags": [
+    "Δημόσιοι φορείς",
+    "Επιχειρήσεις"
+   ],
+   "firstSeen": "2026-12-19"
+  },
   {
    "id": "dv:ΨΜΟ47Λ7-ΙΣΘ",
    "title": "4η Τροποποίηση της Πρόσκλησης υποβολής προτάσεων χρηματοδοτικής Ενίσχυσης για τη δράση 4.1.5.1 «Ενίσχυση/επιχορήγηση κοινωνικών επιχειρήσεων (Κ.ΑΛ.Ο.)» στο πλαίσιο του Προγράμματος «ΑΤΤΙΚΗ» 2021- 2027 (κωδ. Πρόσκλησης αττ112)",
