@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:44:11+00:00",
+ "updated": "2026-12-25T11:42:04+00:00",
  "days": 21,
  "count": 155,
  "sources": [
@@ -26,7 +26,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση υποβολής αιτήσεων»",
    "ok": true,
-   "note": "11 σχετικές"
+   "note": "10 σχετικές"
   },
   {
    "name": "Διαύγεια: «πρόσκληση υποβολής προτάσεων»",
@@ -56,7 +56,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση χρηματοδότησης»",
    "ok": true,
-   "note": "13 σχετικές"
+   "note": "11 σχετικές"
   },
   {
    "name": "Διαύγεια: «προκήρυξη προγράμματος»",
@@ -71,7 +71,7 @@
   {
    "name": "Διαύγεια: «πρόσκληση για την υποβολή»",
    "ok": true,
-   "note": "34 σχετικές"
+   "note": "32 σχετικές"
   },
   {
    "name": "Διαύγεια: «ΠΡΟΣΚΛΗΣΗ ΥΠΟΒΟΛΗΣ»",
@@ -101,7 +101,7 @@
   {
    "name": "Σύνδεσμοι καταλόγου προγραμμάτων",
    "ok": false,
-   "note": "8/17 απαντούν"
+   "note": "7/17 απαντούν"
   }
  ],
  "links": {
@@ -112,7 +112,7 @@
   "https://empedu.gov.gr/": 200,
   "https://epper.gr/": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls ",
   "https://www.ependyseis.gr/": "<urlopen error timed out>",
-  "https://www.alieia.gr/": 200,
+  "https://www.alieia.gr/": "<urlopen error timed out>",
   "https://www.espa.gr/el/Pages/staticOPList.aspx": "Remote end closed connection without response",
   "https://www.ependyseis.gr/mis/": "<urlopen error timed out>",
   "https://www.agrotikianaptixi.gr/": 200,
